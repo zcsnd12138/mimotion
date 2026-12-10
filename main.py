@@ -272,6 +272,10 @@ def persist_user_tokens():
 if __name__ == "__main__":
     # 北京时间
     time_bj = get_beijing_time()
+    # 时间门限：北京时间 07:40 之前一律跳过，避免把当天步数改成缩水值
+    if (time_bj.hour * 60 + time_bj.minute) < (7 * 60 + 40):
+        print(f"[{format_now()}] 当前北京时间 {time_bj.strftime('%H:%M')}，未到 07:40，本次跳过不修改步数")
+        exit(0)
     encrypt_support = False
     user_tokens = dict()
     if os.environ.__contains__("AES_KEY") is True:
